@@ -62,8 +62,8 @@ export function createRenderer(game) {
     els.slot1.textContent = state.selected[1] ?? '?';
     els.slot0.classList.toggle('filled', Boolean(state.selected[0]));
     els.slot1.classList.toggle('filled', Boolean(state.selected[1]));
-    els.slotResult.textContent = state.lastForge ? state.lastForge.word : '?';
-    els.slotResult.classList.toggle('filled', Boolean(state.lastForge));
+    els.slotResult.textContent = state.selected.length === 2 ? '?' : state.lastForge ? state.lastForge.word : '?';
+    els.slotResult.classList.toggle('filled', state.selected.length !== 2 && Boolean(state.lastForge));
     els.forgeBtn.disabled = state.selected.length !== 2 || state.phase !== 'play';
     els.hintBtn.disabled = state.hintsLeft <= 0 || state.phase !== 'play';
     els.hintBtn.textContent = `HINT (−25) · ${state.hintsLeft} left`;
