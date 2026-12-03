@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Forge — Fuse Roots, Forge Words</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand"><span class="anvil">WORD</span> FORGE</div>
+    <div class="tagline">Fuse two roots. Forge a real word.</div>
+    <div class="hud">
+      <div class="hud-item"><span class="hud-label">SCORE</span><span id="score" class="hud-value">0</span></div>
+      <div class="hud-item"><span class="hud-label">ROUND</span><span id="round" class="hud-value">1 / 3</span></div>
+      <div class="hud-item"><span class="hud-label">STREAK</span><span id="streak" class="hud-value">0</span></div>
+      <div class="hud-item timer"><span class="hud-label">TIME</span><span id="time" class="hud-value">2:00</span></div>
+    </div>
+  </header>
+  <div id="timebar"><div id="timefill"></div></div>
+
+  <main id="board">
+    <section id="rack-panel" aria-label="Word rack">
+      <h2>Your rack</h2>
+      <p class="panel-hint">Click two roots to put them in the forge.</p>
+      <div id="rack" role="listbox" aria-label="Roots"></div>
+      <div id="rack-meta"><span id="pairs-left"></span></div>
+    </section>
+
+    <section id="forge-panel" aria-label="The forge">
+      <h2>The forge</h2>
+      <div id="slots">
+        <div class="slot" id="slot-0">?</div>
+        <div class="plus">+</div>
+        <div class="slot" id="slot-1">?</div>
+        <div class="equals">=</div>
+        <div class="slot result" id="slot-result">?</div>
+      </div>
+      <button id="forge-btn" type="button">FORGE IT</button>
+      <button id="hint-btn" type="button">HINT (−25)</button>
+      <div id="message" role="status" aria-live="polite"></div>
+      <div id="last-forge" aria-label="Last forged word"></div>
+    </section>
+
+    <section id="forged-panel" aria-label="Forged words and sets">
+      <h2>Forged words <span id="forged-count"></span></h2>
+      <ul id="forged-list"></ul>
+      <h2 class="sets-title">Word families</h2>
+      <p class="panel-hint">Forge a whole family for +150.</p>
+      <div id="sets"></div>
+    </section>
+  </main>
+
+  <footer id="controls">
+    <span><b>Click</b> two roots · <b>Enter</b> forge · <b>1–9</b> pick a root · <b>H</b> hint · <b>M</b> sound</span>
+    <span id="sound-state">Sound: on</span>
+  </footer>
+</div>
+
+<div id="title-screen" class="overlay">
+  <div class="overlay-card">
+    <div class="game-title"><span class="anvil">WORD</span> FORGE</div>
+    <p class="game-subtitle">Fuse two roots. Forge a real word.</p>
+    <div class="howto">
+      <h2>How to play</h2>
+      <ol>
+        <li><b>Pick two roots</b> from your rack — click them, or press 1–9.</li>
+        <li><b>Forge them.</b> If they make a real compound word (SUN + LIGHT = SUNLIGHT), you score.</li>
+        <li><b>Chain it.</b> Every forged word returns to the rack as a new root — SUNFLOWER + SEED = SUNFLOWERSEED.</li>
+        <li><b>Complete a family</b> (all the SUN words, all the FIRE words…) for a +150 set bonus.</li>
+        <li><b>Three rounds, 120 seconds each.</b> Three forges in a row without a miss doubles your points.</li>
+      </ol>
+      <p class="twist">The twist: you are not guessing a hidden word — you are <b>building</b> words. The forge only pays for real ones, and every word you build becomes material for the next.</p>
+    </div>
+    <button id="start-btn" type="button">LIGHT THE FORGE</button>
+    <p class="start-hint">Press Space or click to start · Keyboard and mouse · Works offline</p>
+  </div>
+</div>
+
+<div id="end-screen" class="overlay hidden">
+  <div class="overlay-card">
+    <div class="game-title small">ROUND OVER</div>
+    <p class="game-subtitle" id="end-title">Apprentice Smith</p>
+    <div id="end-stats"></div>
+    <div id="end-words"></div>
+    <button id="next-btn" type="button">NEXT ROUND</button>
+    <button id="again-btn" type="button" class="ghost">PLAY AGAIN</button>
+  </div>
+</div>
+
+<p id="status" class="sr-only" aria-live="polite"></p>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
